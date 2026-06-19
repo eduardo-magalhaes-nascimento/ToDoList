@@ -1,0 +1,29 @@
+ion-content {
+  --background: linear-gradient(to bottom, #1d0936 0%, #090212 100%);
+}
+ion-toolbar {
+  --background: rgb(35, 14, 61); 
+}
+ion-card {
+  --background: rgba(45, 20, 80, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  color: white;
+  margin: 16px;
+}
+ion-card-title {
+  color: #38bdf8 !important; /* Cor ciano neon para o percentual */
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+ion-card-subtitle {
+  color: #d8b4fe !important; /* Roxo claro brilhante */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+p {
+  color: #e2e8f0;
+}

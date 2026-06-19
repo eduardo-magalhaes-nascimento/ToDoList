@@ -1,17 +1,50 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 3
+      <ion-icon name="people-outline"></ion-icon>
+      Gerenciar Usuários
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <!-- Lista de Usuários -->
+  <ion-list *ngIf="usuarios.length > 0; else semUsuarios">
+    <ion-item-sliding *ngFor="let user of usuarios">
+
+      <ion-item>
+        <ion-icon name="person-circle-outline" slot="start" [color]="user.role === 'ADMIN' ? 'warning' : 'primary'"></ion-icon>
+        <ion-label>
+          <h2><strong>{{ user.usuario }}</strong></h2>
+          <p>
+            <ion-badge [color]="user.role === 'ADMIN' ? 'warning' : 'success'">{{ user.role }}</ion-badge>
+          </p>
+        </ion-label>
+      </ion-item>
+
+      <!-- Deslizar para Direita: Excluir -->
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="excluirUsuario(user)">
+          <ion-icon name="trash-bin" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ng-template #semUsuarios>
+    <div style="text-align: center; margin-top: 60px; color: var(--ion-color-medium);">
+      <ion-icon name="people-outline" style="font-size: 64px;"></ion-icon>
+      <p>Nenhum usuário cadastrado ainda.</p>
+    </div>
+  </ng-template>
+
+  <!-- Botão flutuante para adicionar usuário -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="abrirAlertaNovoUsuario()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>

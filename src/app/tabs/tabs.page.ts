@@ -7,7 +7,13 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class TabsPage {
+  isAdmin = false;
 
-  constructor() {}
-
+  constructor() {
+    const usuarioLogado = localStorage.getItem('usuarioLogado');
+    if (usuarioLogado) {
+      const user = JSON.parse(usuarioLogado);
+      this.isAdmin = user.role === 'ADMIN';
+    }
+  }
 }

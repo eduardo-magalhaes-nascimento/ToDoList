@@ -1,0 +1,39 @@
+.tarefa-concluida {
+    text-decoration: line-through; 
+    opacity: 0.5;
+    color: var(--ion-color-medium);
+}
+
+ion-content{
+    --background: linear-gradient(to bottom, #1d0936 0%, #090212 100%);
+}
+
+ion-toolbar{
+    --background: rgb(35, 14, 61); 
+}
+
+ion-title {
+    font-weight: bold;
+}
+
+/* Novo design para a lista de tarefas */
+ion-list {
+  background: transparent;
+}
+
+ion-item {
+  --background: rgba(45, 20, 80, 0.5);
+  --color: white;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 12px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+ion-checkbox {
+  --border-color: rgba(255, 255, 255, 0.5);
+  --checkmark-color: #090212;
+  --checkbox-background-checked: #38bdf8;
+  --border-color-checked: #38bdf8;
+}
